@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUAN GANHA</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101827;color:white;font-family:Arial,sans-serif}
+header{background:#087b52;padding:25px 20px;border-radius:0 0 22px 22px}
+h1{margin:0;font-size:28px}
+main{padding:20px}
+.saldo{background:#173b32;padding:22px;border-radius:15px;margin:18px 0}
+.saldo strong{font-size:30px;color:#4beba0}
+.card{background:#202c40;padding:18px;border-radius:14px;margin:14px 0}
+button{background:#0cbd79;color:#061b14;border:0;padding:13px;border-radius:9px;font-weight:bold;width:100%;margin-top:12px}
+input{width:100%;padding:13px;margin:8px 0;border-radius:8px;border:0}
+small{color:#b7c5d5}
+</style>
+</head>
+<body>
+<header>
+<h1>LUAN GANHA</h1>
+<p>Faça tarefas e acompanhe seus ganhos!</p>
+</header>
+<main>
+<div class="saldo">
+<p>Meu saldo demonstrativo</p>
+<strong id="saldo">R$ 0,00</strong>
+</div>
+
+<div class="card">
+<h2>👤 Minha conta</h2>
+<input id="nome" placeholder="Digite seu nome">
+<button onclick="salvarNome()">Salvar nome</button>
+<p id="boasVindas"></p>
+</div>
+
+<h2>📋 Tarefas disponíveis</h2>
+<div class="card">
+<h3>Conheça nosso aplicativo</h3>
+<p>Recompensa demonstrativa: R$ 1,00</p>
+<button onclick="concluir(1)">Concluir tarefa</button>
+</div>
+
+<div class="card">
+<h3>Visite a página inicial</h3>
+<p>Recompensa demonstrativa: R$ 2,00</p>
+<button onclick="concluir(2)">Concluir tarefa</button>
+</div>
+
+<div class="card">
+<h2>💰 Solicitar Pix</h2>
+<input id="chave" placeholder="Digite sua chave Pix">
+<button onclick="pix()">Solicitar pagamento</button>
+<p id="mensagem"></p>
+<small>Solicitações são apenas demonstrativas. Não há pagamento real conectado.</small>
+</div>
+</main>
+
+<script>
+let saldo=0;
+let feitas=[];
+function atualizar(){
+document.getElementById("saldo").innerText=
+saldo.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+}
+function salvarNome(){
+let nome=document.getElementById("nome").value.trim();
+if(!nome)return alert("Digite seu nome");
+localStorage.setItem("nome",nome);
+document.getElementById("boasVindas").innerText="Olá, "+nome+"!";
+}
+function concluir(id){
+if(feitas.includes(id))return alert("Tarefa já concluída!");
+feitas.push(id);
+saldo+=id===1?1:2;
+localStorage.setItem("tarefas",JSON.stringify(feitas));
+localStorage.setItem("saldo",saldo);
+atualizar();
+alert("Tarefa concluída!");
+}
+function pix(){
+let chave=document.getElementById("chave").value.trim();
+if(!chave)return alert("Digite sua chave Pix");
+document.getElementById("mensagem").innerText=
+"Pedido demonstrativo registrado. Nenhum dinheiro foi enviado.";
+}
+saldo=Number(localStorage.getItem("saldo")||0);
+feitas=JSON.parse(localStorage.getItem("tarefas")||"[]");
+atualizar();
+</script>
+</body>
+</html>
